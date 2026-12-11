@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'">
+  <title>Klick</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="brand"><span class="logo" aria-hidden="true"></span><h1>Klick</h1></div>
+    <div class="self" id="self" title=""></div>
+  </header>
+
+  <div id="fatal" class="banner" hidden></div>
+  <div id="warn" class="banner warn" hidden></div>
+
+  <main>
+    <section class="panel" aria-labelledby="h-devices">
+      <h2 id="h-devices" data-i18n="devices">Devices nearby</h2>
+      <ul id="peers" class="peers" role="listbox"></ul>
+      <p id="peers-empty" class="empty"><span class="pulse"></span><span data-i18n="searching">Searching for devices…</span></p>
+    </section>
+
+    <section class="panel">
+      <h2 data-i18n="files">Files</h2>
+      <div id="drop" class="drop" tabindex="0">
+        <div class="drop-icon" aria-hidden="true">⇪</div>
+        <p class="drop-title" data-i18n="dropHere">Drop files or folders here</p>
+        <div class="drop-actions">
+          <button id="btn-files" class="btn ghost" data-i18n="addFiles">Add files</button>
+          <button id="btn-folder" class="btn ghost" data-i18n="addFolder">Add folder</button>
+        </div>
+      </div>
+      <ul id="items" class="items"></ul>
+      <div id="summary" class="summary"></div>
+    </section>
+  </main>
+
+  <section id="transfers" class="transfers" aria-live="polite"></section>
+
+  <footer>
+    <div id="hint" class="hint"></div>
+    <button id="btn-send" class="btn primary" disabled data-i18n="send">Send</button>
+  </footer>
+
+  <div id="modal" class="modal" hidden>
+    <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dlg-title">
+      <h3 id="dlg-title"></h3>
+      <p id="dlg-size" class="big"></p>
+      <div class="sas">
+        <span class="sas-label" data-i18n="sasLabel">Security code – must match the sender's screen</span>
+        <code id="dlg-sas"></code>
+      </div>
+      <p id="dlg-who" class="muted"></p>
+      <div class="dest">
+        <span class="muted" data-i18n="saveTo">Save to</span>
+        <code id="dlg-dir"></code>
+        <button id="dlg-change" class="btn ghost small" data-i18n="change">Change…</button>
+      </div>
+      <div class="dialog-actions">
+        <button id="dlg-decline" class="btn ghost" data-i18n="decline">Decline</button>
+        <button id="dlg-accept" class="btn primary" data-i18n="accept">Accept</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="startup" class="modal" hidden>
+    <div class="dialog" role="alertdialog" aria-modal="true" aria-labelledby="st-title">
+      <h3 id="st-title"></h3>
+      <p id="st-text" class="muted"></p>
+      <code id="st-path" class="path"></code>
+      <div class="dialog-actions" id="st-actions"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
