@@ -86,7 +86,7 @@ jobs:
       - name: Build
         shell: bash
         run: wails build -clean -platform ${{ matrix.platform }} -tags "${{ matrix.tags }}"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: klick-${{ matrix.os }}
           path: build/bin/*

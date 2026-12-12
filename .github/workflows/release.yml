@@ -48,7 +48,7 @@ jobs:
           wails build -clean -platform ${{ matrix.platform }} -tags "${{ matrix.tags }}"
           mkdir -p dist
           cp "${{ matrix.src }}" "dist/${{ matrix.out }}"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: release-${{ matrix.os }}
           path: dist/*
@@ -65,7 +65,7 @@ jobs:
           mkdir -p dist
           GOOS=linux   GOARCH=amd64 go build -trimpath -ldflags "-s -w" -o dist/klick-cli-linux-amd64       ./cmd/klick-cli
           GOOS=windows GOARCH=amd64 go build -trimpath -ldflags "-s -w" -o dist/klick-cli-windows-amd64.exe ./cmd/klick-cli
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: release-cli
           path: dist/*
