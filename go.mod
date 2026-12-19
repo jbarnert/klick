@@ -3,7 +3,7 @@ module github.com/your-user/klick
 go 1.26.0
 
 require (
-	github.com/wailsapp/wails/v2 v2.17.2
+	github.com/wailsapp/wails/v2 v2.17.3
 	github.com/zalando/go-keyring v0.2.8
 )
 
